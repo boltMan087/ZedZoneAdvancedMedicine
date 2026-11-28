@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>AmApiConsumer</AssemblyName>
+    <AssemblyName Condition="'$(Strict)' == 'true'">AmApiConsumer.Strict</AssemblyName>
+    <DefineConstants Condition="'$(Strict)' == 'true'">$(DefineConstants);STRICT</DefineConstants>
+    <ProviderDll Condition="'$(ProviderDll)' == ''">$(MSBuildThisFileDirectory)..\..\bin\Release\AdvancedMedicine.dll</ProviderDll>
+    <GameDir Condition="'$(GameDir)' == ''">$(ZEDZONE_DIR)</GameDir>
+  </PropertyGroup>
+  <Import Project="..\..\.tools\interop.local.props" Condition="Exists('..\..\.tools\interop.local.props')" />
+  <ItemGroup>
+    <Reference Include="AdvancedMedicine" HintPath="$(ProviderDll)" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\core\SemanticVersioning.dll" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(VerifiedInteropPath)\Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="$(VerifiedInteropPath)\UnityEngine.CoreModule.dll" Private="false" />
+  </ItemGroup>
+</Project>

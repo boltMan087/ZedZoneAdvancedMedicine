@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\Api\Health.cs" Link="Api\Health.cs" />
+    <Compile Include="..\..\src\Api\Treatments.cs" Link="Api\Treatments.cs" />
+    <Compile Include="..\..\src\Api\MedkitPublication.cs" Link="Api\MedkitPublication.cs" />
+    <Compile Include="..\..\src\Api\MedkitSaveSnapshot.cs" Link="Api\MedkitSaveSnapshot.cs" />
+    <Compile Include="..\..\src\Api\MedkitSlotRecord.cs" Link="Api\MedkitSlotRecord.cs" />
+    <Compile Include="..\..\src\Api\MedkitWorldExecutor.cs" Link="Api\MedkitWorldExecutor.cs" />
+    <Compile Include="..\..\src\Core\PureLogic.cs" Link="PureLogic.cs" />
+    <Compile Include="..\..\src\Core\CoopJournal.cs" Link="CoopJournal.cs" />
+    <Compile Include="..\..\src\Core\CriticalRules.cs" Link="CriticalRules.cs" />
+    <Compile Include="..\..\src\Core\RollRules.cs" Link="RollRules.cs" />
+    <Compile Include="..\..\src\Core\LootRules.cs" Link="LootRules.cs" />
+    <Compile Include="..\..\src\Core\MedicalItemCatalog.cs" Link="MedicalItemCatalog.cs" />
+    <Compile Include="..\..\src\Core\MedkitTreatment.cs" Link="MedkitTreatment.cs" />
+    <Compile Include="..\..\src\Trauma\CharacterTrauma.cs" Link="CharacterTrauma.cs" />
+    <Compile Include="..\..\src\Damage\DamageKind.cs" Link="DamageKind.cs" />
+  </ItemGroup>
+
+</Project>

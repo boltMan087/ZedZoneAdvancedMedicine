@@ -1,0 +1,148 @@
+[
+  {
+    "Id": 221,
+    "Kind": "Medkit",
+    "BaseItemId": 221,
+    "SpriteItemId": 221,
+    "Tint": [1.0, 1.0, 1.0],
+    "LimbTarget": true,
+    "Capacity": 150,
+    "Rarity": 0.99,
+    "MedicalLoot": true
+  },
+  {
+    "Id": 777001,
+    "Kind": "Tourniquet",
+    "BaseItemId": 220,
+    "SpriteItemId": 0,
+    "Tint": [0.85, 0.25, 0.2],
+    "LimbTarget": true,
+    "Rarity": 0.93,
+    "MedicalLoot": true
+  },
+  {
+    "Id": 777002,
+    "Kind": "Splint",
+    "BaseItemId": 220,
+    "SpriteItemId": 30,
+    "Tint": [0.95, 0.75, 0.3],
+    "LimbTarget": true,
+    "Rarity": 0.94,
+    "MedicalLoot": true
+  },
+  {
+    "Id": 777003,
+    "Kind": "Medkit",
+    "BaseItemId": 221,
+    "SpriteItemId": 0,
+    "Tint": [1.0, 0.55, 0.15],
+    "LimbTarget": true,
+    "Capacity": 100,
+    "Rarity": 0.94,
+    "MedicalLoot": true
+  },
+  {
+    "Id": 777004,
+    "Kind": "Medkit",
+    "BaseItemId": 221,
+    "SpriteItemId": 0,
+    "Tint": [0.35, 0.6, 1.0],
+    "LimbTarget": true,
+    "Capacity": 400,
+    "Rarity": 0.97,
+    "MedicalLoot": true
+  },
+  {
+    "Id": 777005,
+    "Kind": "Painkiller",
+    "BaseItemId": 223,
+    "SpriteItemId": 0,
+    "Tint": [0.6, 0.95, 0.6],
+    "LimbTarget": false,
+    "PainkillerMinutes": 12.0,
+    "Rarity": 0.95,
+    "MedicalLoot": true
+  },
+  {
+    "Id": 777006,
+    "Kind": "Tourniquet",
+    "BaseItemId": 220,
+    "SpriteItemId": 16,
+    "Tint": [0.65, 0.35, 0.25],
+    "LimbTarget": true,
+    "FailChance": 0.25,
+    "Rarity": 0.0,
+    "Platform": "byhand",
+    "Recipe": [
+      { "Id": 30, "Count": 2.0 },
+      { "Id": 20, "Count": 1.0 }
+    ]
+  },
+  {
+    "Id": 777007,
+    "Kind": "Splint",
+    "BaseItemId": 220,
+    "SpriteItemId": 20,
+    "Tint": [0.8, 0.6, 0.35],
+    "LimbTarget": true,
+    "FailChance": 0.15,
+    "Rarity": 0.0,
+    "Platform": "byhand",
+    "Recipe": [
+      { "Id": 20, "Count": 2.0 },
+      { "Id": 30, "Count": 1.0 },
+      { "Id": 16, "Count": 1.0 }
+    ]
+  },
+  {
+    "Id": 777008,
+    "Kind": "Medkit",
+    "BaseItemId": 221,
+    "SpriteItemId": 221,
+    "Tint": [0.85, 0.85, 0.75],
+    "LimbTarget": true,
+    "Capacity": 60,
+    "Rarity": 0.93,
+    "MedicalLoot": true,
+    "Platform": "byhand",
+    "Recipe": [
+      { "Id": 220, "Count": 2.0 },
+      { "Id": 30, "Count": 2.0 },
+      { "Id": 203, "Count": 1.0 }
+    ]
+  },
+  {
+    "Id": 777009,
+    "Kind": "Medkit",
+    "BaseItemId": 221,
+    "SpriteItemId": 0,
+    "Tint": [0.45, 0.85, 0.55],
+    "LimbTarget": true,
+    "Capacity": 180,
+    "Rarity": 0.0,
+    "Platform": "MedicineBench",
+    "Recipe": [
+      { "Id": 777008, "Count": 1.0 },
+      { "Id": 220, "Count": 2.0 },
+      { "Id": 222, "Count": 1.0 },
+      { "Id": 68, "Count": 1.0 },
+      { "Id": 69, "Count": 1.0 }
+    ]
+  },
+  {
+    "Id": 777010,
+    "Kind": "Hemostatic",
+    "BaseItemId": 220,
+    "SpriteItemId": 0,
+    "Tint": [0.95, 0.4, 0.6],
+    "LimbTarget": true,
+    "Rarity": 0.94,
+    "MedicalLoot": true,
+    "Platform": "MedicineBench",
+    "Recipe": [
+      { "Id": 220, "Count": 1.0 },
+      { "Id": 203, "Count": 2.0 },
+      { "Id": 209, "Count": 1.0 }
+    ]
+  }
+]

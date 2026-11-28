@@ -1,0 +1,9 @@
+[mcp_servers.fal]
+url = "https://mcp.fal.ai/mcp"
+bearer_token_env_var = "FAL_KEY"
+
+[mcp_servers.zedzone_tests]
+command = "powershell.exe"
+args = ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".tools/game-test-mcp.ps1"]
+cwd = "."
+tool_timeout_sec = 900

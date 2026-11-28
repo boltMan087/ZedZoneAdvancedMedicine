@@ -1,0 +1,15 @@
+0.10.4
+
+RU
+- Совместимость с ZED ZONE build 26848716.
+- В коопе повторное лечение использует актуальный заряд аптечки. Резерв и результат лечения записываются до отправки соответствующего сообщения.
+- Отмена приёма ванильного обезболивающего сохраняет предмет и прежнее состояние пациента. Фоновые NPC учитывают заряды ванильной аптечки.
+- Кодекс следует выбранному языку игры. На силуэте союзника убраны дублирующие подписи.
+- Для модового лечения в коопе всем игрокам нужна версия 0.10.4.
+
+EN
+- Compatibility with ZED ZONE build 26848716.
+- Co-op treatment uses the medkit's current charges. The reservation and treatment result are saved before their corresponding messages are sent.
+- Cancelling vanilla painkillers preserves the item and the patient's previous condition. Offline NPCs use vanilla medkit charges when healing.
+- The Item Codex follows the game's language setting. The companion silhouette no longer repeats wound labels.
+- All co-op players need version 0.10.4 for modded treatment.

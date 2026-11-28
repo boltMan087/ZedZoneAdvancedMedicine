@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project=".tools\interop.local.props" Condition="Exists('.tools\interop.local.props')" />
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>AdvancedMedicine</AssemblyName>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <RootNamespace>AdvancedMedicine</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- Путь к игре. Переопределить: dotnet build -p:GameDir="D:\Games\ZED ZONE" -->
+    <GameDir Condition="'$(GameDir)' == '' And '$(ZEDZONE_DIR)' != ''">$(ZEDZONE_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\ZED ZONE</GameDir>
+    <BepInExCore Condition="'$(BepInExCore)' == ''">$(GameDir)\BepInEx\core</BepInExCore>
+    <Interop Condition="'$(Interop)' == '' And '$(VerifiedInteropPath)' != ''">$(VerifiedInteropPath)</Interop>
+    <Interop Condition="'$(Interop)' == ''">$(GameDir)\BepInEx\interop</Interop>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(BepInExCore)\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(BepInExCore)\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(BepInExCore)\BepInEx.Unity.Common.dll" Private="false" />
+    <Reference Include="$(BepInExCore)\0Harmony.dll" Private="false" />
+    <Reference Include="$(BepInExCore)\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(BepInExCore)\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(Interop)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(Interop)\Assembly-CSharp-firstpass.dll" Private="false" />
+    <Reference Include="$(Interop)\Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="$(Interop)\Il2CppSystem.Core.dll" Private="false" />
+    <Reference Include="$(Interop)\Il2CppSystem.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.AudioModule" HintPath="$(Interop)\UnityEngine.AudioModule.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.Physics2DModule.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.UI.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="$(Interop)\LiteNetLib.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="VerifyGameInterop" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(VerifiedInteropHash)' == '' Or '@(VerifiedBepInExFile)' == '' Or '@(VerifiedInteropFile)' == ''" Text="No verified interop reference manifest. Run powershell -ExecutionPolicy Bypass -File .tools/refresh-interop.ps1 before building." />
+    <GetFileHash Files="$(GameDir)\GameAssembly.dll" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_GameAssemblyHash" /></GetFileHash>
+    <GetFileHash Files="$(GameDir)\ZEDZONE_Data\il2cpp_data\Metadata\global-metadata.dat" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_MetadataHash" /></GetFileHash>
+    <GetFileHash Files="$(BepInExCore)\BepInEx.Unity.IL2CPP.dll" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_BepInExHash" /></GetFileHash>
+    <GetFileHash Files="$(Interop)\Assembly-CSharp.dll" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_InteropHash" /></GetFileHash>
+    <Error Condition="'$(_GameAssemblyHash)' != '$(VerifiedGameAssemblyHash)' Or '$(_MetadataHash)' != '$(VerifiedMetadataHash)' Or '$(_BepInExHash)' != '$(VerifiedBepInExHash)' Or '$(_InteropHash)' != '$(VerifiedInteropHash)'" Text="The game, loader or interop changed. Refresh references with .tools/refresh-interop.ps1, then rebuild and run game tests." />
+    <ItemGroup>
+      <_VerifiedReference Include="@(VerifiedBepInExFile->'$(BepInExCore)\%(Identity)')" />
+      <_VerifiedReference Include="@(VerifiedInteropFile->'$(Interop)\%(Identity)')" />
+    </ItemGroup>
+    <GetFileHash Files="@(_VerifiedReference)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_HashedReference" />
+    </GetFileHash>
+    <Error Condition="'%(_HashedReference.FileHash)' != '%(_HashedReference.ExpectedHash)'" Text="The loader or interop changed: %(_HashedReference.Identity). Refresh references with .tools/refresh-interop.ps1, then rebuild and run game tests." />
+  </Target>
+
+  <ItemGroup>
+    <Compile Remove="tests\**\*.cs" />
+    <EmbeddedResource Include="data\**\*.json" />
+    <EmbeddedResource Include="data\**\*.png" />
+  </ItemGroup>
+
+  <!-- После сборки кладём DLL в BepInEx/plugins/AdvancedMedicine -->
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(SkipGameDeploy)' != 'true' And Exists('$(GameDir)\BepInEx')">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\.tools\deploy-local.ps1&quot; -GameDir &quot;$(GameDir)&quot; -SourceDll &quot;$(TargetPath)&quot; -DataDir &quot;$(MSBuildProjectDirectory)\data&quot;" />
+  </Target>
+
+</Project>

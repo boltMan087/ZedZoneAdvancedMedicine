@@ -1,0 +1,97 @@
+[h2]Required installation step[/h2]
+[b]Install the code mod loader listed under Required Items before playing.[/b]
+[olist]
+[*]Close ZED ZONE and wait for Steam to finish downloading both Workshop items.
+[*]Open [code]steamapps/workshop/content/1211600/3834614258/[/code] in the Steam library where the game is installed.
+[*]Run [code]install.cmd[/code] once to install the loader into the game folder. If Windows denies write access, run it as administrator.
+[*]Launch ZED ZONE from Steam. The main menu should display [code]ZED MODS: N code mod(s) loaded[/code].
+[/olist]
+[b]Subscribing downloads the files. Running install.cmd enables DLL mods. Every co-op player must complete these steps.[/b]
+
+[h1]Advanced Medicine [ALPHA][/h1]
+
+[b]Alpha version — bugs and unexpected behavior may occur.[/b]
+
+[b]Advanced Medicine[/b] overhauls healing in ZED ZONE with a body-part trauma system and field medicine inspired by [i]Escape from Tarkov[/i] and [i]Project Zomboid[/i].
+
+[h2]Who Is This Mod For?[/h2]
+[list]
+[*][b]Survival Players[/b] — Treat bleeding, fractures, and critical injuries with supplies suited to each wound.
+[*][b]Fans of Tactical Combat[/b] — Injuries can affect how you move and aim during a firefight or a clash with a zombie horde.
+[*][b]Tactical Planners[/b] — Where packing your medical pouch and organizing field supplies before heading out into the wasteland is just as vital as choosing your rifle and ammunition.
+[/list]
+
+[h2]Field Medicine Under Pressure[/h2]
+A hard hit to the leg can cause a fracture and stop you from sprinting. A broken arm widens your aim spread, and a zombie bite can cause heavy bleeding. Do you take cover to stop the bleeding now, or use a painkiller to get moving on a fractured leg?
+
+[h2]What Does the Mod Bring to the Game?[/h2]
+
+[b]1. Anatomical Trauma Model & Damage-Type Awareness[/b]
+[list]
+[*]Your risk of heavy bleeding or a fracture depends on the type and severity of the hit. The mod distinguishes gunfire (including shotgun pellets), bites, melee attacks, explosions, and falls.
+[*]In co-op, the host sends the damage type with hit events. Each player’s game calculates and tracks their own trauma.
+[/list]
+
+[b]2. Arterial Heavy Bleeding[/b]
+[list]
+[*]Standard bandages treat light bleeding. Use a military or improvised tourniquet, a hemostatic dressing, or medkit points to stop heavy bleeding.
+[*]Heavy bleeding drains HP from the injured body part, lowers overall HP, and reduces blood volume in milliliters.
+[/list]
+
+[b]3. Bone Fractures & Combat Impairment[/b]
+[list]
+[*]Arm fractures increase aim spread. Leg fractures slow movement and block sprinting by default.
+[*]A successful splint application treats the fracture immediately. Fractures can also heal over time. Painkillers and morphine temporarily suppress fracture penalties.
+[/list]
+
+[b]4. Blood Loss Stages & Hemorrhagic Shock[/b]
+[list]
+[*]Blood loss progresses through mild blood loss, moderate blood loss, and hemorrhagic shock.
+[*]Mild blood loss slows stamina recovery. Moderate blood loss also slows movement, widens aim spread, and stops passive HP regeneration. Shock blocks sprinting and rolling.
+[*]Once bleeding stops, blood volume can recover slowly while awake if you’re fed and hydrated.
+[/list]
+
+[b]5. Destroyed Body Parts & Critical Injuries[/b]
+[list]
+[*]When a hit lands on a destroyed body part, a portion of the damage spreads to the remaining intact parts.
+[*]In Standard, a destroyed head causes a concussion and a destroyed torso causes a penetrating wound with heavy bleeding. Further hits to that destroyed part deal double damage to overall HP by default.
+[*]A critical injury steadily drains overall HP and stops passive HP regeneration. Stabilize it with a medkit by restoring the injured part to 10% HP by default.
+[/list]
+
+[b]6. Resource-Based Medicine & Tactical Triage[/b]
+[list]
+[*]Medkits spend points to stop bleeding and restore HP to injured body parts. Keep using a kit until its points run out.
+[*]Select a body part on the health silhouette for targeted treatment, or double-click a compatible medical item in your inventory to let it prioritize applicable injuries.
+[*]Use [b]Treat[/b] on a recruited companion in single-player or another player in co-op. The health panel shows injuries and blood volume.
+[/list]
+
+[b]7. NPC Medical Supplies[/b]
+[list]
+[*]Bandits and survivors can carry medical supplies. Recruited companions choose an appropriate item for their wound and try to save medkit points when a dressing or tourniquet will do.
+[/list]
+
+[b]8. Seamless Vanilla Skills & Traits Integration[/b]
+[list]
+[*]Integrates natively with character skills ([i]Bleed Resist[/i], [i]Limb Damage Reduce[/i], [i]Limb Recovery[/i], [i]Debuff Resist[/i]) and character traits ([i]Hardened[/i], [i]Adrenaline[/i], [i]Sturdy[/i], [i]Brittle Bones[/i], [i]Panic[/i], [i]Frail[/i], [i]Limp[/i]).
+[/list]
+
+[b]9. 3 Tunable Difficulty Presets[/b]
+[list]
+[*]Configurable in [code]BepInEx/config/advancedmedicine.cfg[/code]:
+[*][b]Soft[/b] — Debuffs and bleeding without lethal instant-kills on vital limb destruction.
+[*][b]Standard[/b] (default) — A destroyed head or torso causes a lasting critical injury. Stabilize the injury before your HP runs out.
+[*][b]Hardcore[/b] — A destroyed head or torso takes you out immediately and can leave you downed and eligible for rescue. Enable [code]InstantDeathSkipsDowned[/code] for instant death.
+[/list]
+
+[h2]Compatibility & Multiplayer[/h2]
+[list]
+[*]Player trauma works in single-player and co-op. Everyone in the lobby must install the same version of Advanced Medicine.
+[*]Active injuries, recovery timers, and remaining medkit points persist across saves.
+[*]Supported Languages: English, Russian (Русский), Simplified Chinese (简体中文), Japanese (日本語).
+[/list]
+
+[h2]Support the Mod[/h2]
+Development assisted by OpenAI Codex.
+If you enjoy this overhaul and want to support future updates:
+[url=https://ko-fi.com/P8Q02ATKVK][img]https://storage.ko-fi.com/cdn/kofi6.png?v=6[/img][/url]
+[url=https://ko-fi.com/P8Q02ATKVK]Support on Ko-fi (https://ko-fi.com/P8Q02ATKVK)[/url]
