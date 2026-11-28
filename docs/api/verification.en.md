@@ -1,6 +1,6 @@
 # Advanced Medicine API `preview.1` acceptance
 
-[Русский](AM-API-001-acceptance.md)
+[API documentation](README.md#english) · [Русский](verification.md)
 
 The Release DLL tested on November 28, 2026 ran on ZED ZONE build `26956485`, Unity `2023.1.18f1`, and an AMD Ryzen 5 2600X. Its SHA-256 was `da53f1f1d7d99097c6d80960e164d15d040971a09c602f8f35d964783fae9a88`.
 
@@ -20,4 +20,4 @@ The Release DLL tested on November 28, 2026 ran on ZED ZONE build `26956485`, Un
 
 The registry workload ran 40,000 calls per method across four workers. The game ran without rendering at a target of 60 FPS. LAN registry and frame measurements came from a separate two-operation run on the same DLL. The 16-operation run matched every guest receipt to the host's operation ID and revision. Subsequent extended runs varied as the native NPC fixture's state changed. Sustained LAN load verification remains open, and native world saving remains a bottleneck.
 
-The original-language [acceptance notes](AM-API-001-acceptance.md) include the harness commands and test profile. [Integration guide](AM-API-001-preview.en.md) · [V1 reference](AM-API-001-reference.en.md)
+[Integration guide](guide.en.md) · [V1 reference](reference.en.md)

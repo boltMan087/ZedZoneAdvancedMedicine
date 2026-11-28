@@ -8,11 +8,11 @@ Advanced Medicine adds body-part injuries, heavy bleeding, fractures, blood loss
 
 1. Follow the code mod loader's installation instructions. [ZED ZONE Code Mod Loader](https://steamcommunity.com/workshop/filedetails/?id=3834614258)
 2. Close the game, download `AdvancedMedicine.dll` from GitHub Releases, and place it in `<game>\BepInEx\plugins\AdvancedMedicine\`. Clear out any older copies of the DLL and resource overrides so the preview uses its bundled data.
-3. Run the same mod build on every co-op client. This preview was tested with ZED ZONE build `26956485`. [API acceptance notes](docs/tasks/AM-API-001-acceptance.en.md)
+3. Run the same mod build on every co-op client. This preview was tested with ZED ZONE build `26956485`. [API acceptance notes](docs/api/verification.en.md)
 
 ## Plugin API
 
-`AdvancedMedicine.Api.V1` is available as `preview.1`. BepInEx plugins can read health and the patient registry, quote and apply supported medkit treatments, and recover treatment receipts. [Integration guide](docs/tasks/AM-API-001-preview.en.md) · [V1 reference](docs/tasks/AM-API-001-reference.en.md) · [Buildable consumer example](tests/AmApiConsumer/AmApiConsumer.csproj)
+`AdvancedMedicine.Api.V1` is available as `preview.1`. BepInEx plugins can read health and the patient registry, quote and apply supported medkit treatments, and recover treatment receipts. [API documentation](docs/api/README.md#english) · [Buildable consumer example](tests/AmApiConsumer/AmApiConsumer.csproj)
 
 ## Build and verify
 

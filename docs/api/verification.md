@@ -1,22 +1,6 @@
 # Приёмка Advanced Medicine API `preview.1`
 
-[English](AM-API-001-acceptance.en.md)
-
-Стенд запускает штатные сценарии одиночной игры и коопа, включая рестарт обоих процессов. Отдельные игровые процессы на той же Release DLL проверяют ранее скомпилированные плагины, реестр, лечение и восстановление квитанций. Профили и установка игры копируются для каждого прогона.
-
-Выполняйте команды из корня проекта в PowerShell, запущенной с `-ExecutionPolicy Bypass`.
-
-```powershell
-. .\.tools\env.ps1
-dotnet build tests/AmApiConsumer/AmApiConsumer.csproj -c Release -nologo -warnaserror
-& .\.tools\universal-modder\venv\Scripts\python.exe -u .tools/run-api-acceptance.py `
-    --previous-optional bin/ApiSaveGeneration/optional/AmApiConsumer.dll `
-    --previous-strict bin/ApiSaveGeneration/strict/AmApiConsumer.Strict.dll
-```
-
-Передайте сохранённые DLL от предыдущей сборки потребителя. Приёмка фиксирует их SHA-256, SHA-256 провайдера и идентичность игрового рантайма. Сводка `acceptance.json`, логи и подробные замеры сохраняются в `.tools/dump/api-acceptance/`.
-
-Для проверки смены мира исходный профиль должен содержать два мира с автосохранениями. Переменная `ADVANCED_MEDICINE_SEED_PROFILE` позволяет использовать отдельную копию такого профиля. Через `--resume` можно передать путь к `acceptance.json` от завершившегося прогона. Стенд повторит неудачные этапы при совпадении контрольных сумм сборки, игры и потребителей.
+[Документация API](README.md#русский) · [English](verification.en.md)
 
 ## Нагрузочный профиль
 

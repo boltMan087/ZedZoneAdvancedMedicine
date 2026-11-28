@@ -1,6 +1,6 @@
 # Advanced Medicine API
 
-[Русский](AM-API-001-preview.md) · [V1 reference](AM-API-001-reference.en.md)
+[API documentation](README.md#english) · [Русский](guide.md) · [V1 reference](reference.en.md)
 
 This guide is for BepInEx plugin authors. The current `AdvancedMedicine.Api.V1` contract is `preview.1`.
 

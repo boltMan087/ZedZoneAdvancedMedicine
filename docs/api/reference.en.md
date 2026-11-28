@@ -1,6 +1,6 @@
 # Advanced Medicine API V1 reference
 
-[Русский](AM-API-001-reference.md) · [Integration guide](AM-API-001-preview.en.md)
+[API documentation](README.md#english) · [Русский](reference.md) · [Integration guide](guide.en.md)
 
 The public surface is in `AdvancedMedicine.Api.V1` in `AdvancedMedicine.dll`. The BepInEx plugin ID is `advancedmedicine`, the CLR assembly version is `1.0.0.0`, and the assembly metadata key `AdvancedMedicine.Api.V1` has the value `preview.1`. Keep this metadata value when making a binary-compatible update for existing `preview.1` consumers. An incompatible contract requires a new API namespace. For compatibility, preserve the exported signatures, constructors, enum values and meanings, and the behavior of requests and receipts already in use.
 

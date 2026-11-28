@@ -5,7 +5,7 @@
 Кодовый мод для ZED ZONE (Unity 2023.1 IL2CPP): BepInEx 6 (IL2CPP, be.793) + Harmony.
 Работает в одиночной игре и в коопе. Мод должен стоять у всех игроков; тип урона передаёт хост.
 
-**API для плагинов (`preview.1`)** · [Руководство на русском](docs/tasks/AM-API-001-preview.md) · [English guide](docs/tasks/AM-API-001-preview.en.md) · [Справочник V1](docs/tasks/AM-API-001-reference.md) · [V1 reference](docs/tasks/AM-API-001-reference.en.md) · [Пример подключения](tests/AmApiConsumer/AmApiConsumer.csproj)
+**API для плагинов (`preview.1`)** · [Документация API](docs/api/README.md) · [Пример подключения](tests/AmApiConsumer/AmApiConsumer.csproj)
 
 <a href='https://ko-fi.com/P8Q02ATKVK' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi6.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
 
@@ -13,7 +13,7 @@
 
 1. Установите загрузчик кодовых модов ZED ZONE по инструкции на его странице. [Загрузчик в Steam Workshop](https://steamcommunity.com/workshop/filedetails/?id=3834614258)
 2. Закройте игру и скачайте `AdvancedMedicine.dll` из GitHub Releases. Для ручной установки положите DLL в `<игра>\BepInEx\plugins\AdvancedMedicine\`. Освободите эту папку от старых копий DLL и ресурсов, чтобы сборка использовала встроенные данные.
-3. Для коопа используйте одну версию Advanced Medicine на всех клиентах. Превью проверено на ZED ZONE `26956485`. [Результаты приёмки API](docs/tasks/AM-API-001-acceptance.md)
+3. Для коопа используйте одну версию Advanced Medicine на всех клиентах. Превью проверено на ZED ZONE `26956485`. [Результаты приёмки API](docs/api/verification.md)
 
 ## Исправления 0.10.4
 
@@ -98,16 +98,3 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .tools/prepare-workshop.ps1
 Сервер `zedzone_tests` зарегистрирован в [конфигурации проекта](.codex/config.toml).
 Он собирает мод и запускает тесты в отдельном фоновом экземпляре ZED ZONE с копией выбранного сохранения.
 [Команды и сценарии](docs/game-test-mcp.md).
-
-## План
-
-[План работ по API](docs/tasks/AM-API-001.md) включает публичный контракт, единые медицинские операции и измеримые пределы нагрузки.
-
-Концепция будущего отдельного проекта: [глобальный A-Life](docs/alife/CONCEPT.md). Предлагаемый договор совместимости: [мост к Advanced Medicine](docs/alife/ADVANCED_MEDICINE_BRIDGE.md).
-
-1. [x] Гигиена: сохранение травм, отладка выключена, таймеры на игровом времени, травмы не сбрасываются при падении в «ранен», лут NPC только на хосте, проверка конфликтов ID, обезболивающие — явный список ID
-2. [x] Реестр состояний (`ICondition`): каждое состояние — отдельный класс
-3. [x] Единый конвейер модификаторов (скорость, прицел, бег, выносливость, регенерация)
-4. [x] Предметы, рецепты и тексты в данных (`items.json`, `lang/*.json`)
-5. [x] Состояние для любого персонажа (задел под травмы NPC)
-6. [x] Тесты чистой логики

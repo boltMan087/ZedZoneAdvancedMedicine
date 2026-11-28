@@ -1,6 +1,6 @@
 # Advanced Medicine API
 
-[English](AM-API-001-preview.en.md) · [Справочник V1](AM-API-001-reference.md)
+[Документация API](README.md#русский) · [English](guide.en.md) · [Справочник V1](reference.md)
 
 Руководство для авторов BepInEx-плагинов. Контракт `AdvancedMedicine.Api.V1` сейчас имеет версию `preview.1`.
 
